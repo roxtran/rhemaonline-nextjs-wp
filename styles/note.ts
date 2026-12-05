@@ -104,8 +104,8 @@ export const NoteContainer = styled(NotesContainer)`
     }
     .note-content {
       margin: 2rem 0 3rem;
-      ol > li {
-        margin-bottom: 1rem;
+      li {
+        margin-bottom: 0.5rem;
       }
       li > ul {
         margin-top: 0.5rem;
