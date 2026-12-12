@@ -141,7 +141,7 @@ const ImpactPage = () => {
                 >
                   Download 2026 impact report [PDF]
                 </ReportBtn>
-                <Link href={`${paths.rhemaFoodBank}#get-involved`} passHref legacyBehavior>
+                <Link href={paths.rhemaFoodBankPartner} passHref legacyBehavior>
                   <PartnerLink>Talk to us about partnership &rarr;</PartnerLink>
                 </Link>
               </FunderCard>

@@ -41,7 +41,7 @@ const TIMELINE = [
     title: "Community Market Hub",
     description: "Target opening →",
     variant: "violet-solid" as const,
-    href: `${paths.rhemaFoodBank}#market-hub`,
+    href: paths.rhemaFoodBankMarketHub,
   },
 ];
 

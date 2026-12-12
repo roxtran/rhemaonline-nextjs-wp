@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styled from "styled-components";
 import paths from "paths";
 import { FB_COLORS, Inner, PhotoPlaceholder } from "./styles";
@@ -16,9 +17,9 @@ const VolunteerAndPartner = () => {
               <p>
                 Sort, pack, drive, welcome families or help with our Community Christmas Luncheon. No experience needed.
               </p>
-              <ActionButton href={paths.formLinks.getInvolved} target="_blank" rel="noopener noreferrer">
-                Volunteer with us
-              </ActionButton>
+              <Link href={paths.rhemaFoodBankVolunteer} passHref legacyBehavior>
+                <ActionButton>Volunteer with us</ActionButton>
+              </Link>
             </CardBody>
           </ActionCard>
 
@@ -30,9 +31,9 @@ const VolunteerAndPartner = () => {
                 Corporations, foundations, government and churches: join Second Harvest and Brands for Canada in feeding
                 North York.
               </p>
-              <ActionButton href={paths.formLinks.contactUs} target="_blank" rel="noopener noreferrer">
-                Explore partnerships
-              </ActionButton>
+              <Link href={paths.rhemaFoodBankPartner} passHref legacyBehavior>
+                <ActionButton>Explore partnerships</ActionButton>
+              </Link>
             </CardBody>
           </ActionCard>
         </CardsGrid>

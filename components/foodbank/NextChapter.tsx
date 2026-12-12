@@ -32,7 +32,7 @@ const NextChapter = () => {
               ))}
             </MiniStatsRow>
 
-            <Link href={paths.build} passHref legacyBehavior>
+            <Link href={paths.rhemaFoodBankMarketHub} passHref legacyBehavior>
               <DiscoverBtn>Discover the Market Hub</DiscoverBtn>
             </Link>
           </LeftCol>

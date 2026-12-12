@@ -101,12 +101,12 @@ const FoodBankSubHeader = ({ breadcrumb = "Home" }: FoodBankSubHeaderProps) => {
                     </Link>
                   </li>
                   <li>
-                    <Link href={`${paths.rhemaFoodBank}#partners`} passHref legacyBehavior>
+                    <Link href={paths.rhemaFoodBankPartner} passHref legacyBehavior>
                       <a onClick={closeMenu}>Our partners</a>
                     </Link>
                   </li>
                   <li>
-                    <Link href={`${paths.rhemaFoodBank}#market-hub`} passHref legacyBehavior>
+                    <Link href={paths.rhemaFoodBankMarketHub} passHref legacyBehavior>
                       <a onClick={closeMenu}>Community Market Hub</a>
                     </Link>
                   </li>
@@ -124,12 +124,12 @@ const FoodBankSubHeader = ({ breadcrumb = "Home" }: FoodBankSubHeaderProps) => {
                     </Link>
                   </li>
                   <li>
-                    <Link href={`${paths.rhemaFoodBank}#get-involved`} passHref legacyBehavior>
+                    <Link href={paths.rhemaFoodBankVolunteer} passHref legacyBehavior>
                       <a onClick={closeMenu}>Volunteer</a>
                     </Link>
                   </li>
                   <li>
-                    <Link href={`${paths.rhemaFoodBank}#get-involved`} passHref legacyBehavior>
+                    <Link href={paths.rhemaFoodBankPartner} passHref legacyBehavior>
                       <a onClick={closeMenu}>Partner with us</a>
                     </Link>
                   </li>
@@ -144,7 +144,7 @@ const FoodBankSubHeader = ({ breadcrumb = "Home" }: FoodBankSubHeaderProps) => {
               <FeatureCard>
                 <Eyebrow $color="rgba(255, 255, 255, 0.78)">WHAT&apos;S NEXT</Eyebrow>
                 <h3>From 154 families a week to 1,200 households: the Community Market Hub</h3>
-                <Link href={`${paths.rhemaFoodBank}#market-hub`} passHref legacyBehavior>
+                <Link href={paths.rhemaFoodBankMarketHub} passHref legacyBehavior>
                   <a onClick={closeMenu}>See the vision &rarr;</a>
                 </Link>
               </FeatureCard>
