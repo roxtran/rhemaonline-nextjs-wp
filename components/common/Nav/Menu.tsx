@@ -64,26 +64,17 @@ export default function Menu({ open, setOpen }: Props) {
       <NavLink href={paths.calendar}>
         <a onClick={() => setOpen(!open)}>Calendar</a>
       </NavLink>
-      <div className="btn-wrapper">
-        <NavLink href="/election-process">
-          <a className="button" onClick={() => setOpen(!open)}>
-            Election
-          </a>
-        </NavLink>
-        {/* <NavLink href={paths.build}>
-          <a className="button build" onClick={() => setOpen(!open)}>
-            Build
-          </a>
-        </NavLink> */}
-        <NavLink href={paths.giving}>
-          <a className="button give" onClick={() => setOpen(!open)}>
-            Give
-          </a>
-        </NavLink>
-        <a href={paths.memberLogin} target="_blank" className="button external" onClick={() => setOpen(!open)}>
-          Login
+      <NavLink href={paths.rhemaFoodBank}>
+        <a className="foodbank-link" onClick={() => setOpen(!open)}>
+          Rhema Food Bank
         </a>
-      </div>
+      </NavLink>
+      <NavLink href={paths.giving}>
+        <a onClick={() => setOpen(!open)}>Give</a>
+      </NavLink>
+      <a href={paths.memberLogin} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(!open)}>
+        Login
+      </a>
     </StyledMenu>
   );
 }
@@ -98,9 +89,19 @@ const StyledMenu = styled.div<{ open: boolean }>`
     text-transform: capitalize;
     white-space: nowrap;
     text-decoration: none;
-    &:not(.button)[aria-current] {
+    &:not(.button):not(.foodbank-link)[aria-current] {
       /* border-bottom: 0.25rem solid var(--mint); */
       background: linear-gradient(var(--mint), var(--mint)) 0 calc(100% - 0.1875rem) / 100% 0.4375rem no-repeat;
+    }
+    &.foodbank-link[aria-current] {
+      background: #005495;
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 0.45rem 1.1rem;
+      &:hover {
+        color: #ffffff;
+        background: #004378;
+      }
     }
     &:hover {
       color: var(--blue);
@@ -184,7 +185,7 @@ const StyledMenu = styled.div<{ open: boolean }>`
       margin: 0.6rem;
     }
   }
-  @media screen and (max-width: 56.25rem) {
+  @media screen and (max-width: 75rem) {
     display: flex;
     flex-flow: column nowrap;
     justify-content: flex-start;

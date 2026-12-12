@@ -41,7 +41,7 @@ const StyledBurger = styled.a<{ open: boolean }>`
       transform: ${({ open }) => (open ? "rotate(-45deg)" : "rotate(0)")};
     }
   }
-  @media screen and (max-width: 56.25rem) {
+  @media screen and (max-width: 75rem) {
     display: flex;
   }
 `;

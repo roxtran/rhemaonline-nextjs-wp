@@ -22,6 +22,7 @@ export default {
   ministries: "/ministries",
   grow: "/grow",
   foodbank: "/foodbank",
+  rhemaFoodBank: "/rhema-foodbank",
   getConnected: "/get-connected",
   facilityBookings: "/facility-bookings",
   // news: "/news",
