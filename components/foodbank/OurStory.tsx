@@ -1,4 +1,6 @@
+import Link from "next/link";
 import styled from "styled-components";
+import paths from "paths";
 import { Eyebrow, FB_COLORS, Inner, PhotoPlaceholder, SectionHeading, TextLink } from "./styles";
 
 const OurStory = () => {
@@ -22,7 +24,9 @@ const OurStory = () => {
               Today we serve about 154 families every week: working parents after a shift, newcomers rebuilding careers,
               seniors on fixed incomes. Many now come every week, not once in a crisis.
             </p>
-            <TextLink href="#what-we-do">Read our story and see the photos &rarr;</TextLink>
+            <Link href={paths.rhemaFoodBankStory} passHref legacyBehavior>
+              <TextLink>Read our story and see the photos &rarr;</TextLink>
+            </Link>
           </StoryCopy>
         </SplitGrid>
       </Inner>

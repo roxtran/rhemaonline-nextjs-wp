@@ -1,4 +1,6 @@
+import Link from "next/link";
 import styled from "styled-components";
+import paths from "paths";
 import { FB_COLORS, Inner, TextLink } from "./styles";
 
 const STATS = [
@@ -38,7 +40,9 @@ const ImpactStats = () => {
           ))}
         </StatsGrid>
         <LinkWrapper>
-          <TextLink href="#our-story">See the full impact report &rarr;</TextLink>
+          <Link href={paths.rhemaFoodBankImpact} passHref legacyBehavior>
+            <TextLink>See the full impact report &rarr;</TextLink>
+          </Link>
         </LinkWrapper>
       </Inner>
     </StatsSection>

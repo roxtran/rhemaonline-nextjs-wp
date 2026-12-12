@@ -1,4 +1,6 @@
+import Link from "next/link";
 import styled from "styled-components";
+import paths from "paths";
 import { FB_COLORS, Inner, TextLink } from "./styles";
 
 const CommunityTestimonial = () => {
@@ -20,7 +22,9 @@ const CommunityTestimonial = () => {
             </AttributionMeta>
           </Attribution>
 
-          <TextLink href="#our-story">More stories from our community &rarr;</TextLink>
+          <Link href={`${paths.rhemaFoodBankStory}#stories`} passHref legacyBehavior>
+            <TextLink>More stories from our community &rarr;</TextLink>
+          </Link>
         </TestimonialInner>
       </Inner>
     </TestimonialSection>

@@ -4,7 +4,11 @@ import styled from "styled-components";
 import paths from "paths";
 import { Eyebrow, FB_COLORS, Inner } from "./styles";
 
-const FoodBankSubHeader = () => {
+interface FoodBankSubHeaderProps {
+  breadcrumb?: string;
+}
+
+const FoodBankSubHeader = ({ breadcrumb = "Home" }: FoodBankSubHeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -14,15 +18,19 @@ const FoodBankSubHeader = () => {
       <SubBar>
         <SubBarInner>
           <BrandBreadcrumb>
-            <strong>RHEMA FOOD BANK</strong>
-            <span>/ Home</span>
+            <Link href={paths.rhemaFoodBank} passHref legacyBehavior>
+              <a onClick={closeMenu}>
+                <strong>RHEMA FOOD BANK</strong>
+              </a>
+            </Link>
+            <span>/ {breadcrumb}</span>
           </BrandBreadcrumb>
 
           <Controls>
-            <OutlinedBtn href="#what-we-do" onClick={closeMenu}>
-              Get Help
-            </OutlinedBtn>
-            <Link href={paths.giving} passHref legacyBehavior>
+            <Link href={paths.rhemaFoodBankGetHelp} passHref legacyBehavior>
+              <OutlinedBtn onClick={closeMenu}>Get Help</OutlinedBtn>
+            </Link>
+            <Link href={paths.rhemaFoodBankDonate} passHref legacyBehavior>
               <DonateBtn onClick={closeMenu}>Donate</DonateBtn>
             </Link>
             <MenuToggleBtn
@@ -53,24 +61,26 @@ const FoodBankSubHeader = () => {
                 <Eyebrow>GET HELP</Eyebrow>
                 <MenuList>
                   <li>
-                    <a href="#what-we-do" className="primary-link" onClick={closeMenu}>
-                      Visit the food bank
-                    </a>
+                    <Link href={paths.rhemaFoodBankGetHelp} passHref legacyBehavior>
+                      <a className="primary-link" onClick={closeMenu}>
+                        Visit the food bank
+                      </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#what-we-do" onClick={closeMenu}>
-                      Holiday grocery bags
-                    </a>
+                    <Link href={`${paths.rhemaFoodBankGetHelp}#hampers`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Holiday grocery bags</a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#what-we-do" onClick={closeMenu}>
-                      Clothing support
-                    </a>
+                    <Link href={`${paths.rhemaFoodBankGetHelp}#clothing`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Clothing support</a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#testimonial" onClick={closeMenu}>
-                      What to expect
-                    </a>
+                    <Link href={`${paths.rhemaFoodBankGetHelp}#first-visit`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>What to expect</a>
+                    </Link>
                   </li>
                 </MenuList>
               </MenuCol>
@@ -79,24 +89,26 @@ const FoodBankSubHeader = () => {
                 <Eyebrow>ABOUT US</Eyebrow>
                 <MenuList>
                   <li>
-                    <a href="#impact" className="primary-link" onClick={closeMenu}>
-                      Our impact
-                    </a>
+                    <Link href={paths.rhemaFoodBankImpact} passHref legacyBehavior>
+                      <a className="primary-link" onClick={closeMenu}>
+                        Our impact
+                      </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#our-story" onClick={closeMenu}>
-                      Our story &amp; gallery
-                    </a>
+                    <Link href={paths.rhemaFoodBankStory} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Our story &amp; gallery</a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#partners" onClick={closeMenu}>
-                      Our partners
-                    </a>
+                    <Link href={`${paths.rhemaFoodBank}#partners`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Our partners</a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#market-hub" onClick={closeMenu}>
-                      Community Market Hub
-                    </a>
+                    <Link href={`${paths.rhemaFoodBank}#market-hub`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Community Market Hub</a>
+                    </Link>
                   </li>
                 </MenuList>
               </MenuCol>
@@ -105,26 +117,26 @@ const FoodBankSubHeader = () => {
                 <Eyebrow>GET INVOLVED</Eyebrow>
                 <MenuList>
                   <li>
-                    <Link href={paths.giving} passHref legacyBehavior>
+                    <Link href={paths.rhemaFoodBankDonate} passHref legacyBehavior>
                       <a className="primary-link" onClick={closeMenu}>
                         Donate
                       </a>
                     </Link>
                   </li>
                   <li>
-                    <a href="#get-involved" onClick={closeMenu}>
-                      Volunteer
-                    </a>
+                    <Link href={`${paths.rhemaFoodBank}#get-involved`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Volunteer</a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#get-involved" onClick={closeMenu}>
-                      Partner with us
-                    </a>
+                    <Link href={`${paths.rhemaFoodBank}#get-involved`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Partner with us</a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#gift-at-work" onClick={closeMenu}>
-                      Donate food or clothing
-                    </a>
+                    <Link href={`${paths.rhemaFoodBankDonate}#food`} passHref legacyBehavior>
+                      <a onClick={closeMenu}>Donate food or clothing</a>
+                    </Link>
                   </li>
                 </MenuList>
               </MenuCol>
@@ -132,9 +144,9 @@ const FoodBankSubHeader = () => {
               <FeatureCard>
                 <Eyebrow $color="rgba(255, 255, 255, 0.78)">WHAT&apos;S NEXT</Eyebrow>
                 <h3>From 154 families a week to 1,200 households: the Community Market Hub</h3>
-                <a href="#market-hub" onClick={closeMenu}>
-                  See the vision &rarr;
-                </a>
+                <Link href={`${paths.rhemaFoodBank}#market-hub`} passHref legacyBehavior>
+                  <a onClick={closeMenu}>See the vision &rarr;</a>
+                </Link>
               </FeatureCard>
             </MegaGrid>
           </Inner>
@@ -173,6 +185,15 @@ const BrandBreadcrumb = styled.div`
   gap: 0.5rem;
   font-family: "Montserrat", sans-serif;
   font-size: 0.9375rem;
+
+  a {
+    text-decoration: none;
+    color: #ffffff;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
 
   strong {
     font-weight: 800;

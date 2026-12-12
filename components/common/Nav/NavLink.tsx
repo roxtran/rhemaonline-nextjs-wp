@@ -11,10 +11,13 @@ export default function NavLink({ children, href }: NavProps) {
   const child = React.Children.only(children);
   const router = useRouter();
 
+  const isActive =
+    router.pathname === href || (href === "/rhema-foodbank" && router.pathname.startsWith("/rhema-foodbank"));
+
   return (
     <Link href={href} legacyBehavior>
       {React.cloneElement(child as ReactElement, {
-        "aria-current": router.pathname === href ? "page" : null
+        "aria-current": isActive ? "page" : null
       })}
     </Link>
   );

@@ -32,7 +32,7 @@ const GiftAtWork = () => {
               See exactly what your gift puts on a family&apos;s table.
             </SectionHeading>
           </HeaderLeft>
-          <Link href={paths.giving} passHref legacyBehavior>
+          <Link href={paths.rhemaFoodBankDonate} passHref legacyBehavior>
             <GiveNowBtn>Give now</GiveNowBtn>
           </Link>
         </HeaderRow>

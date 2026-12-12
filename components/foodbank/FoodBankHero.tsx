@@ -18,10 +18,12 @@ const FoodBankHero = () => {
             their name. Your support keeps the shelves full.
           </HeroBody>
           <CtaRow>
-            <Link href={paths.giving} passHref legacyBehavior>
+            <Link href={paths.rhemaFoodBankDonate} passHref legacyBehavior>
               <PrimaryCta>Donate today</PrimaryCta>
             </Link>
-            <SecondaryCta href="#what-we-do">I need food support</SecondaryCta>
+            <Link href={paths.rhemaFoodBankGetHelp} passHref legacyBehavior>
+              <SecondaryCta>I need food support</SecondaryCta>
+            </Link>
           </CtaRow>
         </HeroContent>
       </Inner>

@@ -17,6 +17,12 @@ export const FB_COLORS = {
   mutedText: "#6B7280",
 };
 
+export const FoodBankPageWrapper = styled.div`
+  width: 100%;
+  padding-top: 5rem;
+  background-color: #ffffff;
+`;
+
 export const Inner = styled.div`
   width: 100%;
   max-width: 75rem;
