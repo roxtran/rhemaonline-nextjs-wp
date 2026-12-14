@@ -3,7 +3,17 @@ import styled, { css } from "styled-components";
 import paths from "paths";
 import Meta from "components/common/meta";
 import FoodBankSubHeader from "components/foodbank/FoodBankSubHeader";
-import { Eyebrow, FB_COLORS, FoodBankPageWrapper, Inner, PhotoPlaceholder, SectionHeading } from "components/foodbank/styles";
+import { FB_MEDIA } from "components/foodbank/media";
+import {
+  Eyebrow,
+  FB_COLORS,
+  FigureCaption,
+  FoodBankPageWrapper,
+  Inner,
+  MediaFrame,
+  PhotoPlaceholder,
+  SectionHeading,
+} from "components/foodbank/styles";
 
 const TIMELINE = [
   {
@@ -27,12 +37,12 @@ const TIMELINE = [
   {
     year: "2020",
     title: "Through COVID",
-    description: "[How we kept serving during the pandemic]",
+    description: "The food bank never closed during COVID.",
     variant: "blue" as const,
   },
   {
     year: "2026",
-    title: "154 families a week",
+    title: "154 family visits a week",
     description: "2,000+ family visits each quarter.",
     variant: "violet-top" as const,
   },
@@ -48,15 +58,30 @@ const TIMELINE = [
 const GALLERY_GROUPS = [
   {
     heading: "The early years and before COVID",
-    slots: ["First shelves, 2012", "Volunteers packing bags", "Opening to the community, 2015", "Christmas Luncheon"],
+    slots: [
+      { label: "Our first pantry shelves, 2014", src: FB_MEDIA.gallery.firstShelves2014 },
+      { label: "Sorting in the early pantry, 2014", src: FB_MEDIA.gallery.sorting2014 },
+      { label: "Opening to the community, 2015", src: FB_MEDIA.gallery.opening2015 },
+      { label: "Christmas Festival, 2016", src: FB_MEDIA.gallery.christmas2016 },
+    ],
   },
   {
     heading: "During COVID",
-    slots: ["Masked volunteers", "Distancing lineup", "Contactless pickup", "Second Harvest delivery"],
+    slots: [
+      { label: "Restocking in masks, 2020", src: FB_MEDIA.gallery.restocking2020 },
+      { label: "Outdoor pickup tent, 2021", src: FB_MEDIA.gallery.pickupTent2021 },
+      { label: "Contactless pickup, 2021", src: FB_MEDIA.gallery.contactless2021 },
+      { label: "Second Harvest delivery, 2025", src: FB_MEDIA.gallery.secondHarvest2025 },
+    ],
   },
   {
     heading: "Today",
-    slots: ["Distribution day", "Holiday grocery bags", "Brands for Canada clothing", "Volunteer team"],
+    slots: [
+      { label: "Distribution day, 2025", src: FB_MEDIA.gallery.distribution2025 },
+      { label: "Christmas grocery bags, 2024", src: FB_MEDIA.gallery.christmasBags2024 },
+      { label: "Setting out fresh produce, 2025", src: FB_MEDIA.gallery.freshProduce2025 },
+      { label: "Our volunteer team, 2023", src: FB_MEDIA.gallery.volunteerTeam2023 },
+    ],
   },
 ];
 
@@ -64,11 +89,11 @@ const STORIES = [
   {
     quote: '"Rhema Food Bank is not just providing groceries; they are providing a lifeline to families."',
     author: "Henry",
-    role: "father of three, client for 2+ years",
+    role: "father of three, client for 2+ years · 1:13 video",
   },
   {
-    quote: '"[Volunteer story: why they serve every week.]"',
-    author: "[Name]",
+    quote: '"[Quote from Patricia Mitchell about why she serves]"',
+    author: "Patricia Mitchell",
     role: "volunteer since [year]",
   },
   {
@@ -136,7 +161,7 @@ const StoryPage = () => {
         <WhiteSection $borderTop>
           <Inner>
             <SectionHeading>Gallery</SectionHeading>
-            <SubCopy>Drop photos into each slot. Families appear only with written consent.</SubCopy>
+            <SubCopy>Moments from 2014 to today. Families appear only with written consent.</SubCopy>
 
             <GalleryGroups>
               {GALLERY_GROUPS.map((group) => (
@@ -144,9 +169,12 @@ const StoryPage = () => {
                   <h3>{group.heading}</h3>
                   <GalleryGrid>
                     {group.slots.map((slot) => (
-                      <PhotoPlaceholder key={slot} $minHeight="12rem">
-                        {slot}
-                      </PhotoPlaceholder>
+                      <GalleryFigure key={slot.label}>
+                        <MediaFrame $aspectRatio="4 / 3">
+                          <img src={slot.src} alt={slot.label} loading="lazy" />
+                        </MediaFrame>
+                        <FigureCaption>{slot.label}</FigureCaption>
+                      </GalleryFigure>
                     ))}
                   </GalleryGrid>
                 </GalleryGroup>
@@ -159,6 +187,20 @@ const StoryPage = () => {
         <StoriesSection id="stories">
           <Inner>
             <SectionHeading>Stories from our community</SectionHeading>
+            <VideoFigure>
+              <VideoFrame>
+                <video
+                  controls
+                  preload="metadata"
+                  poster={FB_MEDIA.henryPoster}
+                  aria-label="Henry on what the Rhema Food Bank means to his family"
+                >
+                  <source src={FB_MEDIA.henryVideo} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </VideoFrame>
+              <FigureCaption>Henry on what the Rhema Food Bank means to his family (1:13)</FigureCaption>
+            </VideoFigure>
             <StoriesGrid>
               {STORIES.map((story) => (
                 <StoryCard key={story.author + story.role}>
@@ -351,6 +393,29 @@ const GalleryGrid = styled.div`
 
   @media (max-width: 520px) {
     grid-template-columns: 1fr;
+  }
+`;
+
+const GalleryFigure = styled.figure`
+  margin: 0;
+`;
+
+const VideoFigure = styled.figure`
+  margin: 1rem 0 2rem 0;
+`;
+
+const VideoFrame = styled.div`
+  width: 100%;
+  max-width: 52rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #0b2545;
+  box-shadow: 0 6px 24px rgba(11, 37, 69, 0.14);
+
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 `;
 

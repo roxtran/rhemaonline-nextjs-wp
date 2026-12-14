@@ -7,7 +7,7 @@ import FoodBankSubHeader from "components/foodbank/FoodBankSubHeader";
 import { Eyebrow, FB_COLORS, FoodBankPageWrapper, Inner, SectionHeading } from "components/foodbank/styles";
 
 const MINI_STATS = [
-  { value: "154", label: "families a week" },
+  { value: "154", label: "family visits a week" },
   { value: "2,000+", label: "visits a quarter" },
   { value: "2012", label: "serving since" },
   { value: "Charity", label: "registered, board-governed" },
@@ -20,8 +20,9 @@ const PARTNER_TABS = [
     heading: "Feed your neighbours, engage your people.",
     copy: "Sponsor a distribution day or holiday grocery bags, bring your team for a volunteer shift, or give food, clothing or logistics in kind. Every partner gets a yearly impact report and recognition on this site.",
     bullets: [
-      "Holiday grocery bag sponsorship [amount]",
+      "Christmas grocery bag sponsorship ($300 fills one family's bag)",
       "Distribution day sponsor [amount]",
+      "Equipment we need now: a refrigerator, a freezer and shelving",
       "Employee volunteer days and food drives",
       "In-kind food, clothing, trucking or tech",
       "Matching gift programs",
@@ -154,13 +155,23 @@ const PartnerPage = () => {
               </PartnerCard>
 
               <PartnerCard>
-                <LogoPlaceholder>Brands for Canada logo</LogoPlaceholder>
+                <LogoPlaceholder>Clothing donors</LogoPlaceholder>
                 <p>
-                  Redirects new, brand-name surplus from retailers and manufacturers to people living in poverty.
-                  Central to our clothing programs.
+                  Our clothing support runs on the generosity of individuals, from our own congregation and across the
+                  community. Winter coats are always needed.
                 </p>
               </PartnerCard>
             </PartnerCards>
+
+            <CommunityPartnersBlock>
+              <Eyebrow>COMMUNITY PARTNERS</Eyebrow>
+              <p>Neighbours who share the work of feeding North York with us.</p>
+              <CommunityPills>
+                <LogoPlaceholder>Black Creek Community Health Centre logo</LogoPlaceholder>
+                <LogoPlaceholder>CAFCAN logo</LogoPlaceholder>
+                <LogoPlaceholder>JCA logo</LogoPlaceholder>
+              </CommunityPills>
+            </CommunityPartnersBlock>
           </Inner>
         </WhiteSection>
 
@@ -170,13 +181,40 @@ const PartnerPage = () => {
             <BannerFlex>
               <BannerLeft>
                 <SectionHeading $color="#ffffff">Let&apos;s talk about what we can build together.</SectionHeading>
-                <p>Request our partnership package, impact report and financial statements.</p>
+                <p>
+                  For food bank partnerships, email reception@rhemaonline.ca. For the Community Market Hub, download the
+                  sponsor brief and deck, or contact Valentine Akuazaoku, CEO, at (416) 496-1794 or
+                  info@rhemaonline.ca.
+                </p>
               </BannerLeft>
 
               <BannerRight>
-                <EmailBtn href="mailto:info@rhemaonline.ca?subject=Rhema%20Food%20Bank%20Partnership">
-                  Email [partnerships contact]
+                <EmailBtn href="mailto:reception@rhemaonline.ca?subject=Rhema%20Food%20Bank%20Partnership">
+                  Email us about partnering
                 </EmailBtn>
+                <SecondaryEmailBtn href="mailto:info@rhemaonline.ca?subject=Community%20Market%20Hub%20Partnership">
+                  Email Valentine about the Market Hub
+                </SecondaryEmailBtn>
+                <PdfRow>
+                  <CampaignLink
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.alert("Sponsor brief PDF will be linked here once published.");
+                    }}
+                  >
+                    Sponsor brief [PDF]
+                  </CampaignLink>
+                  <CampaignLink
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.alert("Sponsor deck PDF will be linked here once published.");
+                    }}
+                  >
+                    Sponsor deck [PDF]
+                  </CampaignLink>
+                </PdfRow>
                 <Link href={paths.rhemaFoodBankMarketHub} passHref legacyBehavior>
                   <CampaignLink>Or explore the Market Hub campaign &rarr;</CampaignLink>
                 </Link>
@@ -471,6 +509,55 @@ const EmailBtn = styled.a`
     background-color: #f3f6fa;
     color: ${FB_COLORS.violet};
   }
+`;
+
+const CommunityPartnersBlock = styled.div`
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid ${FB_COLORS.borderGrey};
+
+  p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.96875rem;
+    color: ${FB_COLORS.bodyText};
+    margin: 0 0 1.25rem 0;
+  }
+`;
+
+const CommunityPills = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+
+  ${LogoPlaceholder} {
+    margin-bottom: 0;
+  }
+`;
+
+const SecondaryEmailBtn = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.7rem 1.35rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+`;
+
+const PdfRow = styled.div`
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
 `;
 
 const CampaignLink = styled.a`

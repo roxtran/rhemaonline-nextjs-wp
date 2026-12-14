@@ -1,9 +1,15 @@
 import Link from "next/link";
 import styled from "styled-components";
 import paths from "paths";
-import { FB_COLORS, Inner, PhotoPlaceholder } from "./styles";
+import { FB_MEDIA } from "./media";
+import { FB_COLORS, Inner, MediaFrame } from "./styles";
 
-const PARTNERS = ["Second Harvest logo", "Brands for Canada logo", "[Partner logo]"];
+const PARTNERS = [
+  "Second Harvest logo",
+  "Black Creek Community Health Centre logo",
+  "CAFCAN logo",
+  "JCA logo",
+];
 
 const VolunteerAndPartner = () => {
   return (
@@ -11,7 +17,9 @@ const VolunteerAndPartner = () => {
       <Inner>
         <CardsGrid>
           <ActionCard>
-            <PhotoPlaceholder $minHeight="13.5rem">Photo: volunteers packing bags</PhotoPlaceholder>
+            <MediaFrame $height="13.5rem">
+              <img src={FB_MEDIA.volunteerCard} alt="Volunteers packing Christmas grocery bags, 2024" />
+            </MediaFrame>
             <CardBody>
               <h2>Give a few hours. Feed a neighbourhood.</h2>
               <p>
@@ -24,12 +32,17 @@ const VolunteerAndPartner = () => {
           </ActionCard>
 
           <ActionCard>
-            <PhotoPlaceholder $minHeight="13.5rem">Photo: corporate or church team at a food drive</PhotoPlaceholder>
+            <MediaFrame $height="13.5rem">
+              <img
+                src={FB_MEDIA.partnerCard}
+                alt="The Rhema Food Bank team sorting fresh corn beside a donor-sponsored Second Harvest truck, August 2025"
+              />
+            </MediaFrame>
             <CardBody>
-              <h2>Partner with a food bank that delivers.</h2>
+              <h2>Partner with a food bank that shows up every week.</h2>
               <p>
-                Corporations, foundations, government and churches: join Second Harvest and Brands for Canada in feeding
-                North York.
+                Corporations, foundations, government and churches: join Second Harvest and our community partners in
+                feeding North York.
               </p>
               <Link href={paths.rhemaFoodBankPartner} passHref legacyBehavior>
                 <ActionButton>Explore partnerships</ActionButton>

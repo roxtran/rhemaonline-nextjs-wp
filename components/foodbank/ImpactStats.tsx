@@ -6,7 +6,7 @@ import { FB_COLORS, Inner, TextLink } from "./styles";
 const STATS = [
   {
     value: "154",
-    label: "families served every week",
+    label: "family visits every week",
     sub: "up from about 7 in 2012",
   },
   {

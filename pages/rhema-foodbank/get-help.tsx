@@ -2,12 +2,13 @@ import { useState } from "react";
 import styled from "styled-components";
 import Meta from "components/common/meta";
 import FoodBankSubHeader from "components/foodbank/FoodBankSubHeader";
+import { FB_MEDIA } from "components/foodbank/media";
 import {
   Eyebrow,
   FB_COLORS,
   FoodBankPageWrapper,
   Inner,
-  PhotoPlaceholder,
+  MediaFrame,
   SectionHeading,
   TextLink,
 } from "components/foodbank/styles";
@@ -17,7 +18,7 @@ const FIRST_VISIT_STEPS = [
     step: 1,
     title: "Say hello at the welcome table",
     description:
-      "A volunteer will take a few details so we can plan enough food for your household. [Confirm: ID or proof of address needed?]",
+      "A volunteer will take a few details so we can plan enough food for your household. Please bring ID.",
   },
   {
     step: 2,
@@ -47,6 +48,10 @@ const FAQS = [
   {
     q: "Do you serve my area?",
     a: "We primarily serve families and individuals in North York and surrounding Toronto neighbourhoods. If you need food support, please visit or call us.",
+  },
+  {
+    q: "What if you run out of food?",
+    a: "We distribute first come, first served. If we run low on a particular week, our team will let you know and help connect you with nearby food support.",
   },
   {
     q: "I can't come in person. Is there other help?",
@@ -101,7 +106,7 @@ const GetHelpPage = () => {
                   </InfoIcon>
                   <div>
                     <strong>995 Arrow Rd</strong>
-                    <span>North York, ON M9M 2Z5 &middot; [Entrance and parking notes]</span>
+                    <span>North York, ON M9M 2Z5 &middot; Use the rear entrance</span>
                   </div>
                 </InfoRow>
 
@@ -149,13 +154,16 @@ const GetHelpPage = () => {
         <WhiteSection id="hampers">
           <Inner>
             <SplitRow>
-              <PhotoPlaceholder $minHeight="21rem">Photo: Christmas grocery bags lined up</PhotoPlaceholder>
+              <MediaFrame $height="21rem">
+                <img src={FB_MEDIA.holidayBags} alt="Christmas grocery bags stacked and ready for families" />
+              </MediaFrame>
               <SplitCopy>
                 <Eyebrow>HOLIDAY GROCERY BAGS</Eyebrow>
-                <SectionHeading>A full holiday table at Easter, Thanksgiving and Christmas.</SectionHeading>
+                <SectionHeading>A full Christmas table.</SectionHeading>
                 <p>
-                  Three times a year we pack complete holiday grocery bags with everything a family needs for a festive
-                  meal. Registration opens [X weeks] before each holiday.
+                  Every Christmas we pack complete grocery bags with everything a family needs for a festive meal. This
+                  year we are preparing about 300 bags. Sign up by scanning our QR code, or fill in a paper form if you
+                  prefer. [When sign-up opens, and where to find the QR code and form]
                 </p>
                 <TextLink href="#faq">How to register &rarr;</TextLink>
               </SplitCopy>
@@ -169,13 +177,18 @@ const GetHelpPage = () => {
             <SplitRow>
               <SplitCopy>
                 <Eyebrow>CLOTHING SUPPORT</Eyebrow>
-                <SectionHeading>New clothes, chosen by you.</SectionHeading>
+                <SectionHeading>Warm clothes, chosen by you.</SectionHeading>
                 <p>
-                  Through our partner Brands for Canada, we offer new, brand-name clothing for children and adults.
-                  [Dates and how to access clothing support]
+                  Thanks to donors from our church and across the community, we offer clothing for children and adults,
+                  including winter coats. [Dates and how to access clothing support]
                 </p>
               </SplitCopy>
-              <PhotoPlaceholder $minHeight="21rem">Photo: clothing racks or a family choosing clothes</PhotoPlaceholder>
+              <MediaFrame $height="21rem">
+                <img
+                  src={FB_MEDIA.clothingSupport}
+                  alt="Clothing racks sorted by section at a Rhema clothing boutique"
+                />
+              </MediaFrame>
             </SplitRow>
           </Inner>
         </WhiteSection>

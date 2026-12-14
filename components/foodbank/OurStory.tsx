@@ -1,16 +1,17 @@
 import Link from "next/link";
 import styled from "styled-components";
 import paths from "paths";
-import { Eyebrow, FB_COLORS, Inner, PhotoPlaceholder, SectionHeading, TextLink } from "./styles";
+import { FB_MEDIA } from "./media";
+import { Eyebrow, FB_COLORS, Inner, MediaFrame, SectionHeading, TextLink } from "./styles";
 
 const OurStory = () => {
   return (
     <StorySection id="our-story">
       <Inner>
         <SplitGrid>
-          <PhotoPlaceholder $minHeight="24rem">
-            Historical photo: the first food bank shelves at Rhema (2012–2015)
-          </PhotoPlaceholder>
+          <MediaFrame $height="24rem">
+            <img src={FB_MEDIA.ourStory} alt="A volunteer stocking the early food bank pantry shelves, 2014" />
+          </MediaFrame>
 
           <StoryCopy>
             <Eyebrow>OUR STORY</Eyebrow>

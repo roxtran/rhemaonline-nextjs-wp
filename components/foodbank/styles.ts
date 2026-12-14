@@ -95,3 +95,28 @@ export const PhotoPlaceholder = styled.div<{ $minHeight?: string; $dark?: boolea
           color: #55595e;
         `}
 `;
+
+export const MediaFrame = styled.div<{ $height?: string; $aspectRatio?: string; $dark?: boolean }>`
+  width: 100%;
+  height: ${(props) => props.$height || "auto"};
+  aspect-ratio: ${(props) => props.$aspectRatio || "auto"};
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: ${(props) => (props.$dark ? FB_COLORS.violetLight : FB_COLORS.placeholderBg)};
+
+  img,
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+`;
+
+export const FigureCaption = styled.figcaption<{ $dark?: boolean }>`
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78125rem;
+  line-height: 1.45;
+  color: ${(props) => (props.$dark ? "rgba(255, 255, 255, 0.75)" : FB_COLORS.mutedText)};
+  margin-top: 0.5rem;
+`;

@@ -6,17 +6,17 @@ import { Eyebrow, FB_COLORS, Inner, SectionHeading } from "./styles";
 const TIERS = [
   {
     amount: "$50",
-    description: "[What $50 provides, e.g. a week of groceries for one family: confirm with food bank team]",
+    description: "Half a week of groceries for one family.",
     highlighted: false,
   },
   {
     amount: "$100",
-    description: "[What $100 provides, e.g. holiday grocery bags for X families]",
+    description: "A full week of groceries for one family.",
     highlighted: false,
   },
   {
     amount: "$500",
-    description: "[What $500 provides, e.g. a full distribution day for 154 families]",
+    description: "A week of groceries for five families.",
     highlighted: true,
   },
 ];

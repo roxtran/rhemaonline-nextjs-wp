@@ -18,7 +18,7 @@ const SERVICES = [
   {
     title: "Holiday grocery bags",
     description:
-      "Complete holiday meals at Easter, Thanksgiving and Christmas, so no household spends a holiday without dinner.",
+      "About 300 complete Christmas grocery bags this year, so no household spends the holiday without dinner.",
     highlighted: false,
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -33,7 +33,7 @@ const SERVICES = [
   {
     title: "Clothing support",
     description:
-      "New, brand-name clothing through Brands for Canada, so families can choose something that is theirs first.",
+      "Coats and clothing given by neighbours, inside the church and across the community, so families can choose what fits.",
     highlighted: false,
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

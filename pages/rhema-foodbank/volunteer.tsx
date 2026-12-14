@@ -2,23 +2,24 @@ import { FormEvent, useState } from "react";
 import styled from "styled-components";
 import Meta from "components/common/meta";
 import FoodBankSubHeader from "components/foodbank/FoodBankSubHeader";
+import { FB_MEDIA } from "components/foodbank/media";
 import { Eyebrow, FB_COLORS, FoodBankPageWrapper, Inner, SectionHeading } from "components/foodbank/styles";
 
 const WAYS_TO_SERVE = [
   {
     title: "Sort and pack",
     description: "Unload deliveries, check dates and pack family bags.",
-    meta: "[Day, time] · [X] hrs",
+    meta: "Mondays, 7:30 am to 12 noon",
   },
   {
     title: "Welcome families",
     description: "Greet guests, register households and keep the line moving with warmth.",
-    meta: "[Day, time] · [X] hrs",
+    meta: "Mondays, during distribution (10 am to 12 noon)",
   },
   {
-    title: "Drive and collect",
-    description: "Collect groceries from partners and help with deliveries [confirm routes].",
-    meta: "Valid licence required",
+    title: "Afternoon shift",
+    description: "Help wrap up after distribution. [Confirm afternoon tasks]",
+    meta: "Mondays, 12 to 2 pm",
   },
   {
     title: "Admin and outreach",
@@ -47,9 +48,11 @@ const VolunteerPage = () => {
 
         {/* Section 1: Full-Bleed Hero */}
         <HeroSection>
-          <PhotoSlotCaption aria-hidden="true">
-            Photo: volunteer team laughing while sorting food
-          </PhotoSlotCaption>
+          <HeroBgImage
+            src={FB_MEDIA.volunteerHero}
+            alt="Rhema Food Bank volunteers in branded hoodies giving a thumbs up beside the sorting tables"
+          />
+          <HeroScrim aria-hidden="true" />
           <Inner>
             <HeroContent>
               <Eyebrow $color="rgba(219, 234, 254, 0.85)">VOLUNTEER</Eyebrow>
@@ -85,13 +88,13 @@ const VolunteerPage = () => {
               <LeftCol>
                 <SectionHeading>Groups and students welcome</SectionHeading>
                 <BodyCopy>
-                  Bring your team for a corporate volunteer day, or earn Ontario high-school community involvement hours
-                  with us. [Minimum age and supervision rules]
+                  High school students and groups are welcome. Bring your team for a corporate volunteer day, or earn
+                  Ontario high-school community involvement hours with us.
                 </BodyCopy>
 
                 <QuoteBox>
                   <p>&ldquo;[Volunteer quote about what serving here means to them.]&rdquo;</p>
-                  <span>[Name], volunteer since [year]</span>
+                  <span>Lucy Anthony, volunteer since [year]</span>
                 </QuoteBox>
               </LeftCol>
 
@@ -149,7 +152,7 @@ const VolunteerPage = () => {
                       <select id="vol-role" value={role} onChange={(e) => setRole(e.target.value)}>
                         <option value="Sort and pack">Sort and pack</option>
                         <option value="Welcome families">Welcome families</option>
-                        <option value="Drive and collect">Drive and collect</option>
+                        <option value="Afternoon shift">Afternoon shift</option>
                         <option value="Admin and outreach">Admin and outreach</option>
                         <option value="Group volunteer day">Group volunteer day</option>
                       </select>
@@ -157,7 +160,8 @@ const VolunteerPage = () => {
 
                     <SubmitBtn type="submit">Send my sign-up</SubmitBtn>
                     <HelperNote>
-                      We reply within [X] days. In WordPress this is a Gravity Forms or WPForms form.
+                      You can also sign up in person on a Monday or at Rhema. Sign-ups go to the food bank email
+                      [confirm address].
                     </HelperNote>
                   </form>
                 )}
@@ -178,21 +182,26 @@ const HeroSection = styled.section`
   overflow: hidden;
 `;
 
-const PhotoSlotCaption = styled.div`
+const HeroBgImage = styled.img`
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 2rem 3rem;
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.28);
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  z-index: 0;
+`;
 
-  @media (max-width: 900px) {
-    display: none;
-  }
+const HeroScrim = styled.div`
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(11, 37, 69, 0.92) 0%,
+    rgba(16, 50, 90, 0.76) 48%,
+    rgba(16, 50, 90, 0.35) 100%
+  );
+  z-index: 1;
 `;
 
 const HeroContent = styled.div`

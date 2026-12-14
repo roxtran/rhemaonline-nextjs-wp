@@ -1,14 +1,17 @@
 import Link from "next/link";
 import styled from "styled-components";
 import paths from "paths";
+import { FB_MEDIA } from "./media";
 import { Eyebrow, FB_COLORS, Inner } from "./styles";
 
 const FoodBankHero = () => {
   return (
     <HeroSection>
-      <PhotoSlotCaption aria-hidden="true">
-        Hero photo: volunteers greeting a family on distribution day (wide, warm, faces with consent)
-      </PhotoSlotCaption>
+      <HeroBgImage
+        src={FB_MEDIA.hero}
+        alt="Rhema Food Bank volunteers in branded sweatshirts with holiday mascots outside Rhema's former Carl Hall building, December 2021"
+      />
+      <HeroScrim aria-hidden="true" />
       <Inner>
         <HeroContent>
           <Eyebrow $color="rgba(219, 234, 254, 0.85)">SERVING NORTH YORK SINCE 2012</Eyebrow>
@@ -40,22 +43,26 @@ const HeroSection = styled.section`
   overflow: hidden;
 `;
 
-const PhotoSlotCaption = styled.div`
+const HeroBgImage = styled.img`
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 2rem 3rem;
-  font-family: "Montserrat", sans-serif;
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.28);
-  text-align: right;
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  z-index: 0;
+`;
 
-  @media (max-width: 960px) {
-    display: none;
-  }
+const HeroScrim = styled.div`
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(11, 37, 69, 0.92) 0%,
+    rgba(16, 50, 90, 0.78) 48%,
+    rgba(16, 50, 90, 0.35) 100%
+  );
+  z-index: 1;
 `;
 
 const HeroContent = styled.div`

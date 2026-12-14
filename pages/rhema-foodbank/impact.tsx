@@ -6,7 +6,7 @@ import FoodBankSubHeader from "components/foodbank/FoodBankSubHeader";
 import { Eyebrow, FB_COLORS, FoodBankPageWrapper, Inner, SectionHeading } from "components/foodbank/styles";
 
 const IMPACT_CARDS = [
-  { value: "154", label: "families every week", sub: "about 7 in 2012", variant: "blue" as const },
+  { value: "154", label: "family visits every week", sub: "about 7 in 2012", variant: "blue" as const },
   { value: "2,000+", label: "family visits a quarter", sub: "about 90 in 2012", variant: "white" as const },
   { value: "765", label: "volunteer hours a year", sub: "up from about 672", variant: "white" as const },
   {
@@ -16,16 +16,16 @@ const IMPACT_CARDS = [
     variant: "dashed" as const,
   },
   {
-    value: "[X] lbs",
-    label: "food distributed in 2026",
-    sub: "to collect: Second Harvest receipts",
-    variant: "dashed" as const,
+    value: "243,177",
+    label: "lbs of food distributed in 2026",
+    sub: "approximate, from Second Harvest receipts",
+    variant: "white" as const,
   },
   {
-    value: "[X]",
-    label: "holiday grocery bags in 2026",
-    sub: "Easter, Thanksgiving, Christmas",
-    variant: "dashed" as const,
+    value: "~300",
+    label: "Christmas grocery bags in 2026",
+    sub: "about $300 each to fill",
+    variant: "white" as const,
   },
 ];
 
@@ -39,9 +39,9 @@ const CHART_BARS = [
 ];
 
 const HOUSEHOLD_PROFILES = [
-  { value: "[X]%", label: "households with children" },
-  { value: "[X]%", label: "seniors on fixed incomes" },
-  { value: "[X]%", label: "newcomers to Canada" },
+  { value: "50%", label: "households with children" },
+  { value: "35%", label: "seniors" },
+  { value: "15%", label: "newcomers to Canada" },
 ];
 
 const ImpactPage = () => {
@@ -56,10 +56,11 @@ const ImpactPage = () => {
           <Inner>
             <IntroBlock>
               <Eyebrow>OUR IMPACT</Eyebrow>
-              <PageTitle>Twenty-two times more families than when we started.</PageTitle>
+              <PageTitle>A twentyfold increase since 2012.</PageTitle>
               <LeadText>
                 We count every visit so donors, partners and funders can see exactly what their support makes possible.
-                Figures below are from our 2026 records.
+                Figures below are from our 2026 records. Space and storage, not willingness, now limit how many more
+                families we can serve.
               </LeadText>
             </IntroBlock>
 
@@ -125,8 +126,9 @@ const ImpactPage = () => {
                   Toronto&apos;s food banks recorded 4.06 million visits last year. 84% were from people coming back.
                 </SectionHeading>
                 <SourceNote>
-                  Hunger in our city is no longer a short crisis. Source: Daily Bread Food Bank and North York Harvest,
-                  Who&apos;s Hungry Report 2026.
+                  Two in three parents who use food banks have gone without food so their children could eat. Hunger in
+                  our city is no longer a short crisis. Source: Daily Bread Food Bank and North York Harvest, Who&apos;s
+                  Hungry Report 2026.
                 </SourceNote>
               </BiggerLeft>
 
@@ -375,7 +377,8 @@ const ProfileGrid = styled.div`
 `;
 
 const ProfileCard = styled.div`
-  border: 1.5px dashed #cbd5e1;
+  background-color: #ffffff;
+  border: 1px solid ${FB_COLORS.borderGrey};
   border-radius: 0.75rem;
   padding: 2rem 1.5rem;
   font-family: "Montserrat", sans-serif;
@@ -383,7 +386,7 @@ const ProfileCard = styled.div`
   .pct {
     font-size: 2.25rem;
     font-weight: 900;
-    color: #64748b;
+    color: ${FB_COLORS.blue};
     margin-bottom: 0.4rem;
   }
 

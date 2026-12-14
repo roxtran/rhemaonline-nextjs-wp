@@ -1,12 +1,13 @@
 import Link from "next/link";
 import styled from "styled-components";
 import paths from "paths";
-import { Eyebrow, FB_COLORS, Inner, PhotoPlaceholder, SectionHeading } from "./styles";
+import { FB_MEDIA } from "./media";
+import { Eyebrow, FB_COLORS, Inner, MediaFrame, SectionHeading } from "./styles";
 
 const HUB_STATS = [
   { value: "1,200", label: "households a week by Year 3" },
   { value: "20,000", label: "sq ft, owned by a charity" },
-  { value: "2028", label: "target opening, fall" },
+  { value: "2027", label: "first market opens, as early as fall" },
 ];
 
 const NextChapter = () => {
@@ -16,11 +17,11 @@ const NextChapter = () => {
         <SplitGrid>
           <LeftCol>
             <Eyebrow $color="rgba(233, 213, 255, 0.85)">THE NEXT CHAPTER</Eyebrow>
-            <SectionHeading $color="#ffffff">A table set for everyone.</SectionHeading>
+            <SectionHeading $color="#ffffff">A market, not a line.</SectionHeading>
             <HubBody>
-              Space is now the only thing limiting how many families we can serve. The Rhema Community Market Hub is a
-              20,000 sq ft market in North York where neighbours shop for food and clothing with choice and dignity, and
-              leave with help toward stability: benefits, jobs, settlement and a community pharmacy.
+              Space and storage, not willingness, now limit how many more families we can serve. The Rhema Community
+              Market Hub is a 20,000 sq ft market in North York where neighbours choose their own food and clothing,
+              free or pay-what-you-can, and get help toward stability under the same roof.
             </HubBody>
 
             <MiniStatsRow>
@@ -37,9 +38,12 @@ const NextChapter = () => {
             </Link>
           </LeftCol>
 
-          <PhotoPlaceholder $dark $minHeight="23rem">
-            Market Hub concept rendering (from the pitch deck)
-          </PhotoPlaceholder>
+          <MediaFrame $dark $height="23rem">
+            <img
+              src={FB_MEDIA.marketHubTeaser}
+              alt="3-D concept model of the Rhema Community Market Hub building and parking"
+            />
+          </MediaFrame>
         </SplitGrid>
       </Inner>
     </NextChapterSection>

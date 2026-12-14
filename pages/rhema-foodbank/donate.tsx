@@ -3,12 +3,13 @@ import styled, { css } from "styled-components";
 import paths from "paths";
 import Meta from "components/common/meta";
 import FoodBankSubHeader from "components/foodbank/FoodBankSubHeader";
+import { FB_MEDIA } from "components/foodbank/media";
 import {
   Eyebrow,
   FB_COLORS,
   FoodBankPageWrapper,
   Inner,
-  PhotoPlaceholder,
+  MediaFrame,
   SectionHeading,
   TextLink,
 } from "components/foodbank/styles";
@@ -16,22 +17,22 @@ import {
 const AMOUNTS = [25, 50, 100, 500] as const;
 
 const IMPACT_COPY: Record<number, string> = {
-  25: "[What $25 provides, e.g. fresh produce for a family]",
-  50: "[What $50 provides, e.g. a week of groceries for one family]",
-  100: "[What $100 provides, e.g. holiday grocery bags for X families]",
-  500: "[What $500 provides, e.g. a full distribution day for 154 families]",
+  25: "A quarter of a week of groceries for one family.",
+  50: "Half a week of groceries for one family.",
+  100: "A full week of groceries for one family.",
+  500: "A week of groceries for five families.",
 };
 
 const MORE_WAYS = [
   {
     id: "food",
     title: "Donate food",
-    body: "Most needed: [list, e.g. cooking oil, rice, canned protein, baby formula]. Drop-off: [days and hours].",
+    body: "Drop off non-perishable food at Rhema Christian Ministries, 300 Steeprock Drive, or on Mondays at our food bank at the Jamaican Canadian Association (JCA), 995 Arrow Rd, between 10 am and 12 pm.",
   },
   {
     id: "clothing",
     title: "Donate clothing",
-    body: "Clean, gently used coats and children's clothing are always welcome. [Drop-off details]",
+    body: "Most needed right now: winter clothing. Clean, gently used coats and children's clothing are always welcome at Rhema Christian Ministries or the JCA.",
   },
   {
     id: "drive",
@@ -68,9 +69,12 @@ const DonatePage = () => {
                   Every week, 154 families count on us. Your gift buys fresh food our partners can&apos;t supply, keeps
                   the lights on and helps us make room for the families still to come.
                 </LeadText>
-                <PhotoPlaceholder $minHeight="15rem">
-                  Photo: a child carrying a grocery bag (with consent)
-                </PhotoPlaceholder>
+                <MediaFrame $height="16rem">
+                  <img
+                    src={FB_MEDIA.donateHero}
+                    alt="A young volunteer in a Rhema shirt carrying a package of food"
+                  />
+                </MediaFrame>
                 <FinePrint>
                   Rhema Christian Ministries Canada Inc. is a registered charity. Tax receipts are issued for eligible
                   gifts [confirm minimum]. [Charitable registration no.]

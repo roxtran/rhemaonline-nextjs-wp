@@ -18,7 +18,7 @@ const CommunityTestimonial = () => {
             <AttributionMeta>
               <strong>Henry</strong>
               <span>, father of three</span>
-              <SubNote>Visiting the food bank for over two years [confirm consent to publish]</SubNote>
+              <SubNote>Visiting the food bank for over two years &middot; 1:14 &middot; Captions and transcript [to add]</SubNote>
             </AttributionMeta>
           </Attribution>
 
