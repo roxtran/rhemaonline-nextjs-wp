@@ -11,6 +11,10 @@ import GlobalStyle from "styles/GlobalStyle";
 function MyApp({ Component, pageProps, router }: AppProps) {
   const AnyComponent = Component as any;
 
+  if (typeof AnyComponent.getLayout === "function") {
+    return AnyComponent.getLayout(<AnyComponent {...pageProps} />);
+  }
+
   return (
     <Layout>
       <GlobalStyle />
