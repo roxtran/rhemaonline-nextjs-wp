@@ -11,13 +11,13 @@ const TABS = [
 
 function RhemaFoodBankPage() {
   const [activeTab, setActiveTab] = useState<number>(0);
+  const [videoOpen, setVideoOpen] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const openVideo = () => {
+    setVideoOpen(true);
     const d = dialogRef.current;
-    const v = videoRef.current;
     if (d) {
       if (d.showModal) {
         d.showModal();
@@ -25,17 +25,11 @@ function RhemaFoodBankPage() {
         d.setAttribute("open", "");
       }
     }
-    if (v) {
-      v.play().catch(() => {});
-    }
   };
 
   const closeVideo = () => {
+    setVideoOpen(false);
     const d = dialogRef.current;
-    const v = videoRef.current;
-    if (v) {
-      v.pause();
-    }
     if (d) {
       if (d.close) {
         d.close();
@@ -462,9 +456,6 @@ function RhemaFoodBankPage() {
                   <div style={{ fontSize: "13px", lineHeight: "19px" }}>volunteer hours a year</div>
                 </div>
               </div>
-              <a href="#" style={{ display: "inline-block", marginTop: "6px", fontSize: "13px", fontWeight: 600 }}>
-                Full impact report →
-              </a>
             </aside>
 
             {/* Centre: lead story */}
@@ -561,7 +552,7 @@ function RhemaFoodBankPage() {
               </h2>
               <div style={{ height: "1px", background: "#A8AAAD", marginBottom: "14px" }} />
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                <a href="#" className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
+                <div className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
                   <span className="zoom" style={{ width: "112px", height: "74px", flex: "none" }}>
                     <img
                       src="/foodbank/images/corn.jpg"
@@ -575,8 +566,8 @@ function RhemaFoodBankPage() {
                       Fresh groceries every week, much of it rescued by Second Harvest.
                     </span>
                   </span>
-                </a>
-                <a href="#" className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
+                </div>
+                <div className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
                   <span className="zoom" style={{ width: "112px", height: "74px", flex: "none" }}>
                     <img
                       src="/foodbank/images/holiday.jpg"
@@ -592,8 +583,8 @@ function RhemaFoodBankPage() {
                       About 300 Christmas dinners packed this year.
                     </span>
                   </span>
-                </a>
-                <a href="#" className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
+                </div>
+                <div className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
                   <span className="zoom" style={{ width: "112px", height: "74px", flex: "none" }}>
                     <img
                       src="/foodbank/images/clothing.jpg"
@@ -607,8 +598,8 @@ function RhemaFoodBankPage() {
                       Coats and clothes from neighbours, so families choose what fits.
                     </span>
                   </span>
-                </a>
-                <a href="#" className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
+                </div>
+                <div className="hl" style={{ display: "flex", gap: "12px", color: "#1E2229" }}>
                   <span className="zoom" style={{ width: "112px", height: "74px", flex: "none" }}>
                     <img
                       src="/foodbank/images/pantry2014.jpg"
@@ -624,7 +615,7 @@ function RhemaFoodBankPage() {
                       How a church pantry opened its doors to North York.
                     </span>
                   </span>
-                </a>
+                </div>
               </div>
             </aside>
           </section>
@@ -657,11 +648,13 @@ function RhemaFoodBankPage() {
                 Need groceries this week?
               </h2>
               <p style={{ margin: 0, fontSize: "15px", lineHeight: "23px" }}>
-                Open to anyone in the community. 300 Steeprock Dr., North York · [PICK-UP DAY &amp; HOURS]
+                Open to anyone in the community. Jamaican Canadian Association (JCA), 995 Arrow Road, North York ·
+                Mondays, 10:00 a.m. to 12:00 noon
               </p>
             </div>
             <a
-              href="#"
+              href={paths.formLinks.contactUs}
+              data-open-in-church-center-modal="true"
               className="btn"
               style={{
                 display: "inline-flex",
@@ -967,31 +960,14 @@ function RhemaFoodBankPage() {
                     aspectRatio: "392 / 848",
                     maxHeight: "390px",
                     background: "#2B1D39",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
                     overflow: "hidden",
                   }}
                 >
-                  <span
-                    aria-hidden="true"
-                    style={{ fontFamily: "'Bodoni Moda', serif", fontWeight: 700, fontSize: "96px", color: "#8676A0" }}
-                  >
-                    P
-                  </span>
-                  <span
-                    style={{
-                      position: "absolute",
-                      left: "12px",
-                      bottom: "10px",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      letterSpacing: "1px",
-                      color: "#D0CAD5",
-                    }}
-                  >
-                    PHOTO TO COME
-                  </span>
+                  <img
+                    src="/foodbank/images/patricia.jpg"
+                    alt="Patricia, Administrative Secretary at Rhema Food Bank"
+                    style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                  />
                 </div>
                 <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "18px" }}>
                   <blockquote style={{ margin: 0, fontFamily: "'Bodoni Moda', serif", fontSize: "26px", lineHeight: "36px" }}>
@@ -1067,31 +1043,14 @@ function RhemaFoodBankPage() {
                     aspectRatio: "392 / 848",
                     maxHeight: "390px",
                     background: "#2B1D39",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
                     overflow: "hidden",
                   }}
                 >
-                  <span
-                    aria-hidden="true"
-                    style={{ fontFamily: "'Bodoni Moda', serif", fontWeight: 700, fontSize: "96px", color: "#8676A0" }}
-                  >
-                    L
-                  </span>
-                  <span
-                    style={{
-                      position: "absolute",
-                      left: "12px",
-                      bottom: "10px",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      letterSpacing: "1px",
-                      color: "#D0CAD5",
-                    }}
-                  >
-                    PHOTO TO COME
-                  </span>
+                  <img
+                    src="/foodbank/images/lucy.jpg"
+                    alt="Lucy Anthony, Volunteer at Rhema Food Bank"
+                    style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+                  />
                 </div>
                 <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "18px" }}>
                   <blockquote style={{ margin: 0, fontFamily: "'Bodoni Moda', serif", fontSize: "26px", lineHeight: "36px" }}>
@@ -1165,7 +1124,11 @@ function RhemaFoodBankPage() {
                 <p style={{ margin: "0 0 8px", fontSize: "14px", lineHeight: "22px" }}>
                   Sort, pack, drive or welcome families. No experience needed.
                 </p>
-                <a href="#" style={{ fontWeight: 700, fontSize: "14px" }}>
+                <a
+                  href={paths.formLinks.getInvolved}
+                  data-open-in-church-center-modal="true"
+                  style={{ fontWeight: 700, fontSize: "14px" }}
+                >
                   Volunteer with us →
                 </a>
               </div>
@@ -1176,7 +1139,11 @@ function RhemaFoodBankPage() {
                 <p style={{ margin: "0 0 8px", fontSize: "14px", lineHeight: "22px" }}>
                   For corporations, foundations, government and churches.
                 </p>
-                <a href="#" style={{ fontWeight: 700, fontSize: "14px" }}>
+                <a
+                  href={paths.formLinks.contactUs}
+                  data-open-in-church-center-modal="true"
+                  style={{ fontWeight: 700, fontSize: "14px" }}
+                >
                   Explore partnerships →
                 </a>
               </div>
@@ -1358,7 +1325,8 @@ function RhemaFoodBankPage() {
               color: "#fff",
             }}
           >
-            © 2026 Rhema Christian Ministries Canada Inc. ·{" "}
+            © 2026 Rhema Christian Ministries Canada Inc., a registered charity (Charitable Registration No.
+            87525-8121-RR0001) ·{" "}
             <em>Rhema Canada Inc. is not affiliated with Rhema Bible Church or Kenneth Hagin Ministries Canada.</em>
           </div>
         </footer>
@@ -1373,7 +1341,7 @@ function RhemaFoodBankPage() {
           if (e.target === dialogRef.current) closeVideo();
         }}
         onClose={() => {
-          videoRef.current?.pause();
+          setVideoOpen(false);
         }}
         style={{
           padding: 0,
@@ -1407,24 +1375,23 @@ function RhemaFoodBankPage() {
           >
             ×
           </button>
-          <video
-            ref={videoRef}
-            id="henryVideo"
-            controls
-            playsInline
-            preload="none"
-            poster="/foodbank/images/henry-poster.jpg"
-            style={{
-              display: "block",
-              width: "100%",
-              maxHeight: "82vh",
-              aspectRatio: "392 / 848",
-              background: "#000",
-            }}
-          >
-            <source src="/foodbank/media/henry-testimonial.mp4" type="video/mp4" />
-            {/* When captions are ready, add: <track kind="captions" src="/foodbank/media/henry-testimonial.en.vtt" srclang="en" label="English" default /> */}
-          </video>
+          {videoOpen && (
+            <iframe
+              id="henryVideo"
+              src="https://www.youtube.com/embed/iLFwynyJdXw?autoplay=1&rel=0"
+              title="Henry's story — Rhema Food Bank"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              style={{
+                display: "block",
+                width: "100%",
+                maxHeight: "82vh",
+                aspectRatio: "9 / 16",
+                border: 0,
+                background: "#000",
+              }}
+            />
+          )}
         </div>
       </dialog>
     </>

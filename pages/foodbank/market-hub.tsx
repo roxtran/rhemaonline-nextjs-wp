@@ -799,39 +799,41 @@ function MarketHubPage() {
 
               {/* Progress tracker */}
               <div style={{ marginTop: "52px", borderTop: "1px solid #507CB0", paddingTop: "32px" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    justifyContent: "space-between",
-                    alignItems: "baseline",
-                    gap: "8px 24px",
-                    marginBottom: "14px",
-                  }}
-                >
-                  <h3 style={{ margin: 0, fontFamily: "'Bodoni Moda', serif", fontSize: "26px", lineHeight: "32px", color: "#fff" }}>
-                    Toward the early start
-                  </h3>
-                  <div style={{ fontSize: "15px" }}>
-                    <strong style={{ fontSize: "22px" }}>
-                      {RAISED_TO_DATE > 0 ? fmt(RAISED_TO_DATE) : "[$ RAISED TO DATE]"}
-                    </strong>{" "}
-                    <span style={{ color: "#C4D4E5" }}>of $1.0M raised</span>
-                  </div>
-                </div>
-                <div style={{ height: "14px", background: "rgba(255,255,255,.12)", position: "relative" }}>
-                  <div
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: `${progressPct}%`,
-                      background: "#8AA8CA",
-                      transition: "width .6s ease",
-                    }}
-                  />
-                </div>
+                {RAISED_TO_DATE > 0 && (
+                  <>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        justifyContent: "space-between",
+                        alignItems: "baseline",
+                        gap: "8px 24px",
+                        marginBottom: "14px",
+                      }}
+                    >
+                      <h3 style={{ margin: 0, fontFamily: "'Bodoni Moda', serif", fontSize: "26px", lineHeight: "32px", color: "#fff" }}>
+                        Toward the early start
+                      </h3>
+                      <div style={{ fontSize: "15px" }}>
+                        <strong style={{ fontSize: "22px" }}>{fmt(RAISED_TO_DATE)}</strong>{" "}
+                        <span style={{ color: "#C4D4E5" }}>of $1.0M raised</span>
+                      </div>
+                    </div>
+                    <div style={{ height: "14px", background: "rgba(255,255,255,.12)", position: "relative" }}>
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          top: 0,
+                          bottom: 0,
+                          width: `${progressPct}%`,
+                          background: "#8AA8CA",
+                          transition: "width .6s ease",
+                        }}
+                      />
+                    </div>
+                  </>
+                )}
                 <ol
                   style={{
                     listStyle: "none",
@@ -982,17 +984,27 @@ function MarketHubPage() {
                   Request the sponsor brief.
                 </h2>
                 <p style={{ margin: "0 0 18px", fontSize: "15px", lineHeight: "24px", color: "#fff" }}>
-                  We&apos;ll send the brief and set up a conversation with our CEO about where your gift fits.
+                  We&apos;ll send the brief and set up a conversation about where your gift fits.
                 </p>
                 <p style={{ margin: 0, fontSize: "14px", lineHeight: "22px", color: "#fff" }}>
-                  <strong>Valentine Akuazaoku, CEO</strong>
+                  <strong>Karen Grant Cater, Director Funds Development</strong>
                   <br />
-                  (416) 496-1794 · info@rhemaonline.ca
+                  (416) 496-1794 · karen.grantcater@rhemaonline.ca
                 </p>
               </div>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  const formData = new FormData(e.currentTarget);
+                  const name = String(formData.get("name") || "").trim();
+                  const org = String(formData.get("org") || "").trim();
+                  const email = String(formData.get("email") || "").trim();
+                  const tier = String(formData.get("tier") || "").trim();
+                  const subject = encodeURIComponent(`Market Hub Sponsor Brief Request - ${org || name || "Inquiry"}`);
+                  const body = encodeURIComponent(
+                    `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nInterested in: ${tier}`
+                  );
+                  window.location.href = `mailto:karen.grantcater@rhemaonline.ca?subject=${subject}&body=${body}`;
                   setSubmitted(true);
                 }}
                 style={{ flex: "1.3 1 420px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "14px" }}
@@ -1137,7 +1149,8 @@ function MarketHubPage() {
               lineHeight: "18px",
             }}
           >
-            © 2026 Rhema Christian Ministries Canada Inc., a registered charity ·{" "}
+            © 2026 Rhema Christian Ministries Canada Inc., a registered charity (Charitable Registration No.
+            87525-8121-RR0001) ·{" "}
             <em>Rhema Canada Inc. is not affiliated with Rhema Bible Church or Kenneth Hagin Ministries Canada.</em>
           </div>
         </footer>
